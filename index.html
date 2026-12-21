@@ -200,7 +200,7 @@ function openReq(st){
   const img=(typeof PHOTOS!=="undefined"&&PHOTOS[st])||(document.querySelector(`.reqbtn[data-st="${st}"]`)?.closest(".card").querySelector("img")?.src)||"";
   $("rqbox").innerHTML=`<h3>Send Request</h3><div class="sub">Store: <b>${my}</b> · <a href="#" id="chg">Change</a></div>
   <div class="top">${img?`<img src="${img}">`:""}<div><b>${st}</b><br>${d.name}<br><span style="color:#666">${d.vendor} · $${d.price}</span></div></div>
-  <label>Request type</label><div class="opts" id="rt">${["More quantity","More sizes","Not received yet","Display question","Other"].map((t,i)=>`<span class="opt${i?"":" on"}">${t}</span>`).join("")}</div>
+  <label>Request type</label><div class="opts" id="rt">${["More quantity","More sizes","Display question","Other"].map((t,i)=>`<span class="opt${i?"":" on"}">${t}</span>`).join("")}</div>
   ${cols.length?`<label>Colors (select all that apply)</label><div class="opts" id="rc">${cols.map(c=>`<span class="opt">${c}</span>`).join("")}</div>`:""}
   <label>Sizes</label><div class="opts" id="rz">${["S","M","L","XL","2XL","3XL"].map(c=>`<span class="opt">${c}</span>`).join("")}</div>
   <label>Quantity (pcs)</label><input id="rq" type="number" min="1" placeholder="e.g. 12">
