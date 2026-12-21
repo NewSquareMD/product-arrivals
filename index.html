@@ -179,7 +179,7 @@ $("tProd").onclick=()=>{$("tProd").classList.add("on");$("tStore").classList.rem
 $("tStore").onclick=()=>{$("tStore").classList.add("on");$("tProd").classList.remove("on");$("prodView").hidden=true;$("storeView").hidden=false;renderStores();};
 </script><div id="rqm"><div class="box" id="rqbox"></div></div>
 <script>
-const REQ_URL="https://formsubmit.co/4ecdaa98804de62cf380920bee81ee40";
+const REQ_KEY="e39e20e1-01aa-462b-9f0a-fc8a1894b170";
 (()=>{if(MODE==="hq"){return;}
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const stores=STORES.map(s=>s.no+" "+s.name);
@@ -214,14 +214,11 @@ function openReq(st){
     const f={type:pick("rt"),colors:pick("rc")||"-",sizes:pick("rz")||"-",qty:$("rq").value||"-",memo:$("rm").value||"-"};
     const msg=`Store: ${my}\nRequest: ${f.type}\n${st} — ${d.name}\nColors: ${f.colors}\nSizes: ${f.sizes}\nQty: ${f.qty}\nNote: ${f.memo}`;
     $("rqgo").disabled=true;$("rqgo").textContent="Sending…";
-    const ok=await new Promise(res=>{
-      const fields={_subject:`[Store Request] ${my} · ${f.type} · ${st}`,_template:"table",_captcha:"false","Store":my,"Request type":f.type,"Style No.":st,"Product":d.name,"Vendor":d.vendor,"Colors":f.colors,"Sizes":f.sizes,"Qty":f.qty,"Note":f.memo};
-      const nm="rqf"+Date.now(),ifr=document.createElement("iframe");ifr.name=nm;ifr.style.display="none";document.body.appendChild(ifr);
-      const fm=document.createElement("form");fm.method="POST";fm.action=REQ_URL;fm.target=nm;fm.style.display="none";
-      Object.entries(fields).forEach(([k,v])=>{const x=document.createElement("input");x.type="hidden";x.name=k;x.value=v;fm.appendChild(x)});
-      document.body.appendChild(fm);let done=false;const fin=v=>{if(done)return;done=true;res(v);setTimeout(()=>{fm.remove();ifr.remove()},30000)};
-      ifr.addEventListener("load",()=>fin(true));setTimeout(()=>fin(navigator.onLine!==false),12000);fm.submit();
-    });
+    const fields={access_key:REQ_KEY,subject:`[Store Request] ${my} · ${f.type} · ${st}`,from_name:`Store ${my}`,"Store":my,"Request type":f.type,"Style No.":st,"Product":d.name,"Vendor":d.vendor,"Colors":f.colors,"Sizes":f.sizes,"Qty":f.qty,"Note":f.memo,botcheck:""};
+    let ok=false;
+    try{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),15000);
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(fields),signal:ac.signal});
+      clearTimeout(t);const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false;}catch(e){ok=false}
     $("rqbox").innerHTML=ok?`<div class="done"><div class="ok">✅</div><h3>Request sent to HQ</h3><pre>${msg}</pre><div class="act"><button class="send" onclick="document.getElementById('rqm').classList.remove('on')">Close</button></div></div>`
       :`<div class="done"><div class="ok">⚠️</div><h3>Could not send</h3><div class="sub">Please check your internet connection and try again.</div><pre>${msg}</pre><div class="act"><button onclick="document.getElementById('rqm').classList.remove('on')">Close</button><button class="send" id="rqre">Try again</button></div></div>`;
     if(!ok)$("rqre").onclick=()=>openReq(st);
