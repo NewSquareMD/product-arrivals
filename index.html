@@ -67,7 +67,7 @@ td.r{text-align:right}tr:hover td{background:#fafbfd}
 <header><h1>Product Arrivals</h1><p>Monthly arrivals by vendor, category and price tier</p></header>
 <div class="wrap">
 <div class="tabs"><button id="tProd" class="on">Products</button><button id="tStore">Store Layouts</button></div>
-<div id="storeView" hidden><div class="controls"><label class="ctl">Month<select id="smonth"></select></label><label class="ctl">Search store<input id="sq" placeholder="Store name"></label></div><div class="slist" id="slist"></div><div id="splan"></div></div>
+<div id="storeView" hidden><div class="controls"><label class="ctl">Month<select id="smonth"></select></label><label class="ctl">Search store<input id="sq" placeholder="Store name"></label><label class="ctl">Search style<input id="ssq" placeholder="Style no. or name"></label></div><div class="slist" id="slist"></div><div id="splan"></div></div>
 <div id="prodView">
 <div class="controls">
  <label class="ctl">Month<select id="month"></select></label>
@@ -150,15 +150,15 @@ function renderStores(){const q=$("sq").value.trim().toLowerCase();const list=ST
  $("slist").innerHTML=list.length?list.map(s=>`<button data-id="${s.id}" class="${s.id===curStore?"on":""}">${s.name}</button>`).join(""):'<div class="empty" style="padding:10px">No stores yet.</div>';
  $("slist").querySelectorAll("button").forEach(b=>b.onclick=()=>{curStore=b.dataset.id;curZone=null;renderStores();});
  const st=STORES.find(s=>s.id===curStore);if(!st){$("splan").innerHTML="";return;}
- const mo=$("smonth").value;const rows=DATA.filter(d=>(!mo||d.month===mo)&&d.zone);
+ const mo=$("smonth").value;const sq2=$("ssq").value.trim().toLowerCase();const rows=DATA.filter(d=>(!mo||d.month===mo)&&d.zone&&(!sq2||d.style.toLowerCase().includes(sq2)||d.name.toLowerCase().includes(sq2)));const hit=z=>rows.some(d=>zm(d.zone,z));
  const zs=st.zones.map(z=>z.z);
- $("splan").innerHTML=`<div class="plan"><h2>${st.name}</h2>${st.draft?'<p class="note">Zone positions are a draft and may change.</p>':""}<div class="pbox"><img src="${st.img}" alt="${st.name} floor plan">${st.zones.map(z=>`<div class="zbox${curZone&&curZone!==z.z?" dim":""}${curZone===z.z?" sel":""}" data-z="${z.z}" style="left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.h}%;border-color:${ZC[z.z]||"#333"};background:${(ZC[z.z]||"#333")}33"><span style="background:${ZC[z.z]||"#333"}">Zone ${z.z}</span></div>`).join("")}</div>
+ $("splan").innerHTML=`<div class="plan"><h2>${st.name}</h2>${st.draft?'<p class="note">Zone positions are a draft and may change.</p>':""}<div class="pbox"><img src="${st.img}" alt="${st.name} floor plan">${st.zones.map(z=>`<div class="zbox${(curZone&&curZone!==z.z)||(!curZone&&sq2&&!hit(z.z))?" dim":""}${curZone===z.z?" sel":""}" data-z="${z.z}" style="left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.h}%;border-color:${ZC[z.z]||"#333"};background:${(ZC[z.z]||"#333")}33"><span style="background:${ZC[z.z]||"#333"}">Zone ${z.z}</span></div>`).join("")}</div>
  <div class="zleg">${zs.map(z=>`<button data-z="${z}" style="background:${ZC[z]||"#333"};${curZone&&curZone!==z?"opacity:.4":""}">Zone ${z} · ${groupStyles(rows.filter(d=>zm(d.zone,z))).length}</button>`).join("")}</div>
  <div id="zout"></div></div>`;
  $("splan").querySelectorAll("[data-z]").forEach(e=>e.onclick=()=>{curZone=curZone===e.dataset.z?null:e.dataset.z;renderStores();});
  const sel=curZone?[curZone]:zs;const items=groupStyles(rows.filter(d=>sel.some(z=>zm(d.zone,z))));
- $("zout").innerHTML=`<div class="zinfo">${curZone?`<b>Zone ${curZone}</b>`:"<b>All zones</b>"} · ${mo||"All months"} · ${items.length} styles${curZone?"":" (tap a zone to filter)"}</div>`+(items.length?'<div class="grid">'+items.map(card).join("")+'</div>':'<div class="empty">No products assigned to this zone for this month.</div>');}
-$("smonth").onchange=renderStores;$("sq").oninput=renderStores;
+ $("zout").innerHTML=`<div class="zinfo">${curZone?`<b>Zone ${curZone}</b>`:"<b>All zones</b>"} · ${mo||"All months"} · ${items.length} styles${sq2?` matching "${sq2.replace(/[<>&"]/g,"")}"`:""}${curZone?"":" (tap a zone to filter)"}</div>`+(items.length?'<div class="grid">'+items.map(card).join("")+'</div>':'<div class="empty">No products assigned to this zone for this month.</div>');}
+$("smonth").onchange=renderStores;$("ssq").oninput=()=>{curZone=null;renderStores();};$("sq").oninput=renderStores;
 $("tProd").onclick=()=>{$("tProd").classList.add("on");$("tStore").classList.remove("on");$("prodView").hidden=false;$("storeView").hidden=true;};
 $("tStore").onclick=()=>{$("tStore").classList.add("on");$("tProd").classList.remove("on");$("prodView").hidden=true;$("storeView").hidden=false;renderStores();};
 </script></body></html>
