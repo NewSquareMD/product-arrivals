@@ -121,6 +121,7 @@ const REQ_ON=false;
 const MODE="store";
 const $=id=>document.getElementById(id);
 if(MODE!=="hq"){const a=$("sAmt");if(a)a.parentNode.remove();document.querySelector(".stats").style.gridTemplateColumns="repeat(3,1fr)";}
+const ZC={"1":"#e65100","2":"#1565c0","3":"#2e7d32","4":"#6a1b9a","5":"#c62828","6":"#00838f","7":"#5d4037","8":"#ad1457","TABLE":"#455a64"};
 const ZL=z=>!z?"":z==="TABLE"?"Table":"Zone "+z;
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 DATA.forEach(d=>{const[y,m]=d.date.split("-");d.month=MON[+m-1]+" "+y;d.mkey=y+m;});
@@ -158,7 +159,7 @@ $("reset").onclick=()=>{["division","category","vendor","tier","zone"].forEach(i
 render();
 const STORES=[{"id": "XC", "no": "", "name": "Sample Layout", "draft": false, "zones": [{"z": "1", "pts": [[68.33, 6.0], [68.33, 50.0], [96.0, 50.0], [96.0, 6.0]], "lx": 82.17, "ly": 28.0, "area": 83679}, {"z": "2", "pts": [[40.67, 6.0], [40.67, 50.0], [68.33, 50.0], [68.33, 6.0]], "lx": 54.5, "ly": 28.0, "area": 83679}, {"z": "3", "pts": [[13.0, 6.0], [13.0, 50.0], [40.67, 50.0], [40.67, 6.0]], "lx": 26.83, "ly": 28.0, "area": 83679}, {"z": "4", "pts": [[40.67, 94.0], [40.67, 50.0], [13.0, 50.0], [13.0, 94.0]], "lx": 26.83, "ly": 72.0, "area": 83679}, {"z": "5", "pts": [[68.33, 94.0], [68.33, 50.0], [40.67, 50.0], [40.67, 94.0]], "lx": 54.5, "ly": 72.0, "area": 83679}, {"z": "6", "pts": [[96.0, 94.0], [96.0, 50.0], [68.33, 50.0], [68.33, 94.0]], "lx": 82.17, "ly": 72.0, "area": 83679}], "img": "img/store-xc.jpg", "mt": true, "el": false, "box": [13, 96, 3, 96], "poly": [[13, 6], [96, 6], [96, 94], [13, 94]], "ent": [96, 50], "dir": [-1, 0], "asp": [1400, 491], "sample": true}];
 if(MODE==="hq"||!STORES.length){$("tStore").parentNode.style.display="none";if($("storeView"))$("storeView").style.display="none";}
-const ZC={"1":"#e65100","2":"#1565c0","3":"#2e7d32","4":"#6a1b9a","5":"#c62828","6":"#00838f","7":"#5d4037","8":"#ad1457","TABLE":"#455a64"};
+
 function fitPlan(im){const r=im.naturalWidth/im.naturalHeight,box=im.closest(".plan"),cw=(box?box.clientWidth-28:1000),A=900*460;let w=Math.sqrt(A*r);w=Math.min(w,cw,600*r);im.style.width=Math.round(w)+"px";}
 window.addEventListener("resize",()=>document.querySelectorAll(".pbox img").forEach(fitPlan));
 const zm=(dz,z)=>dz&&(dz===z||(dz.includes("-")&&(()=>{const[a,b]=dz.split("-").map(Number);return +z>=a&&+z<=b;})()));
