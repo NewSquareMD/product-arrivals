@@ -142,7 +142,7 @@ function bars(el,rows,key,target){const c={};rows.forEach(d=>{if(d[key])c[d[key]
 function render(){const rows=filtered(),styles=groupStyles(rows);
  $("sStyles").textContent=styles.length;if(MODE==="hq")$("sQty").textContent=rows.reduce((t,d)=>t+(d.qty||0),0).toLocaleString("en-US")+" pcs";if(MODE==="hq")$("sAmt").textContent="$"+Math.round(rows.reduce((t,d)=>t+(d.amt||0),0)).toLocaleString("en-US");$("sVen").textContent=new Set(rows.map(d=>d.vendor)).size;
  const ps=rows.map(d=>d.price).filter(v=>v!=null);$("sPrice").textContent=ps.length?(Math.min(...ps)===Math.max(...ps)?money(ps[0]):money(Math.min(...ps))+" – "+money(Math.max(...ps))):"TBD";
- bars($("pCat"),styles,"category","category");bars($("pVen"),styles,"vendor","vendor");bars($("pTier"),styles,"tier","tier");bars($("pDiv"),styles,"division","division");bars($("pZone"),styles,"zone","zone");$("pZone").querySelectorAll(".lbl").forEach(l=>l.textContent="Zone "+l.textContent);
+ bars($("pCat"),styles,"category","category");bars($("pVen"),styles,"vendor","vendor");bars($("pTier"),styles,"tier","tier");bars($("pDiv"),styles,"division","division");bars($("pZone"),styles,"zone","zone");$("pZone").querySelectorAll(".lbl").forEach(l=>l.textContent=ZL(l.textContent)||l.textContent);
  $("count").textContent=`${styles.length} styles`;
  if(!rows.length){$("out").innerHTML='<div class="empty">No arrivals match these filters.</div>';return;}
  if(view==="cards"){
